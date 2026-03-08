@@ -430,12 +430,12 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 4,
+    paddingTop: 12,
+    paddingBottom: 12,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: `${Colors.background}F0`,
+    backgroundColor: Colors.background,
   },
   searchContainer: {
     flex: 1,
@@ -525,7 +525,7 @@ const styles = StyleSheet.create({
   },
 
   wideCard: {
-    borderRadius: 16,
+    borderRadius: 18,
     overflow: "hidden",
     borderWidth: 1,
     borderColor: Colors.border,
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
   },
 
   gridCard: {
-    borderRadius: 16,
+    borderRadius: 18,
     overflow: "hidden",
     borderWidth: 1,
     borderColor: Colors.border,
@@ -612,12 +612,12 @@ const styles = StyleSheet.create({
 
   requestBanner: {
     marginHorizontal: 16,
-    marginTop: 12,
+    marginTop: 16,
     backgroundColor: `${Colors.primary}08`,
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: 18,
+    padding: 18,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
