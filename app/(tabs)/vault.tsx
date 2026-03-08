@@ -10,6 +10,7 @@ import {
   Dimensions,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
@@ -18,6 +19,7 @@ import * as Haptics from "expo-haptics";
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
 type VaultTab = "listings" | "wishlist";
+type SortMode = "newest" | "popular" | "alpha";
 
 const ITEM_COLORS = ["#D4E6E5", "#E8D5C4", "#C4D4E8", "#D5E8C4", "#E8E4C4", "#E8C4D5", "#C4E8E1"];
 
@@ -25,10 +27,18 @@ export default function VaultScreen() {
   const insets = useSafeAreaInsets();
   const { myListings, wishlist, removeListing, removeFromWishlist, userName } = useApp();
   const [activeTab, setActiveTab] = useState<VaultTab>("listings");
+  const [sortMode, setSortMode] = useState<SortMode>("newest");
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
 
   const activeListings = myListings.filter((l) => l.status === "active");
+
+  const sortedListings = [...activeListings].sort((a, b) => {
+    if (sortMode === "newest") return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    if (sortMode === "popular") return (b.requests + b.views) - (a.requests + a.views);
+    if (sortMode === "alpha") return a.title.localeCompare(b.title);
+    return 0;
+  });
 
   const handleDeleteListing = (id: string) => {
     Alert.alert("Remove Listing", "Are you sure you want to remove this listing?", [
@@ -49,6 +59,29 @@ export default function VaultScreen() {
     removeFromWishlist(id);
   };
 
+  const handleSort = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    const modes: SortMode[] = ["newest", "popular", "alpha"];
+    const labels = ["Newest First", "Most Popular", "A-Z"];
+    Alert.alert("Sort By", "Choose sort order", [
+      ...modes.map((mode, i) => ({
+        text: labels[i] + (sortMode === mode ? " (current)" : ""),
+        onPress: () => setSortMode(mode),
+      })),
+      { text: "Cancel", style: "cancel" as const },
+    ]);
+  };
+
+  const handleNotifications = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    Alert.alert("Notifications", "You have no new notifications.", [{ text: "OK" }]);
+  };
+
+  const handleItemPress = (id: string) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.push({ pathname: "/item-detail", params: { id, source: "vault" } });
+  };
+
   const renderListingCard = (item: typeof myListings[0], index: number) => {
     const cardColor = ITEM_COLORS[index % ITEM_COLORS.length];
 
@@ -58,7 +91,7 @@ export default function VaultScreen() {
         style={styles.gridCard}
         activeOpacity={0.85}
         onLongPress={() => handleDeleteListing(item.id)}
-        onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
+        onPress={() => handleItemPress(item.id)}
       >
         <View style={[styles.cardImage, { backgroundColor: cardColor }]}>
           {item.requests > 0 && (
@@ -83,8 +116,8 @@ export default function VaultScreen() {
           <Text style={styles.cardTitle} numberOfLines={1}>{item.title}</Text>
           <Text style={styles.cardMeta} numberOfLines={1}>
             {item.category === "uniforms"
-              ? `Size: ${item.size || "—"} • ${item.condition}`
-              : `${item.author || "—"} • ${item.condition}`}
+              ? `Size: ${item.size || "\u2014"} \u2022 ${item.condition}`
+              : `${item.author || "\u2014"} \u2022 ${item.condition}`}
           </Text>
         </View>
       </TouchableOpacity>
@@ -133,7 +166,7 @@ export default function VaultScreen() {
         </View>
         <TouchableOpacity
           style={styles.notifBtn}
-          onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
+          onPress={handleNotifications}
         >
           <Ionicons name="notifications-outline" size={20} color={Colors.textSecondary} />
         </TouchableOpacity>
@@ -166,23 +199,30 @@ export default function VaultScreen() {
           <View style={styles.content}>
             <View style={styles.listingHeader}>
               <Text style={styles.listingCount}>
-                Active Listings ({activeListings.length})
+                Active Listings ({sortedListings.length})
               </Text>
-              <TouchableOpacity style={styles.sortBtn} onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}>
+              <TouchableOpacity style={styles.sortBtn} onPress={handleSort}>
                 <Text style={styles.sortBtnText}>Sort</Text>
                 <Ionicons name="chevron-down" size={14} color={Colors.primary} />
               </TouchableOpacity>
             </View>
 
-            {activeListings.length === 0 ? (
+            {sortedListings.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="archive-outline" size={48} color={Colors.textMuted} />
                 <Text style={styles.emptyTitle}>No listings yet</Text>
                 <Text style={styles.emptySubtitle}>Add your first item to start swapping</Text>
+                <TouchableOpacity
+                  style={styles.emptyBtn}
+                  onPress={() => router.push("/create-listing")}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.emptyBtnText}>Create Listing</Text>
+                </TouchableOpacity>
               </View>
             ) : (
               <View style={styles.grid}>
-                {activeListings.map((item, i) => renderListingCard(item, i))}
+                {sortedListings.map((item, i) => renderListingCard(item, i))}
               </View>
             )}
           </View>
@@ -199,6 +239,13 @@ export default function VaultScreen() {
                 <Ionicons name="heart-outline" size={48} color={Colors.textMuted} />
                 <Text style={styles.emptyTitle}>Wishlist is empty</Text>
                 <Text style={styles.emptySubtitle}>Add items you're looking for</Text>
+                <TouchableOpacity
+                  style={styles.emptyBtn}
+                  onPress={() => router.push("/add-wishlist")}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.emptyBtnText}>Add Item</Text>
+                </TouchableOpacity>
               </View>
             ) : (
               <View style={styles.wishlistList}>
@@ -209,7 +256,10 @@ export default function VaultScreen() {
             <TouchableOpacity
               style={styles.addWishlistBtn}
               activeOpacity={0.85}
-              onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                router.push("/add-wishlist");
+              }}
             >
               <Ionicons name="add" size={20} color={Colors.primary} />
               <Text style={styles.addWishlistBtnText}>Add to Wishlist</Text>
@@ -224,7 +274,10 @@ export default function VaultScreen() {
         <TouchableOpacity
           style={styles.fabButton}
           activeOpacity={0.85}
-          onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            router.push("/create-listing");
+          }}
         >
           <Ionicons name="add" size={20} color={Colors.primary} />
           <Text style={styles.fabText}>List New Item</Text>
@@ -290,7 +343,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
-
   segmentContainer: {
     paddingHorizontal: 16,
     paddingTop: 4,
@@ -325,7 +377,6 @@ const styles = StyleSheet.create({
   segmentBtnTextActive: {
     color: Colors.primary,
   },
-
   content: {
     paddingHorizontal: 16,
   },
@@ -354,7 +405,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.primary,
   },
-
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -414,7 +464,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: Colors.textSecondary,
   },
-
   wishlistList: {
     gap: 8,
   },
@@ -455,7 +504,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   addWishlistBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -473,7 +521,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.primary,
   },
-
   fab: {
     position: "absolute",
     alignSelf: "center",
@@ -502,7 +549,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.primary,
   },
-
   emptyState: {
     alignItems: "center",
     paddingVertical: 60,
@@ -519,5 +565,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textMuted,
     textAlign: "center",
+  },
+  emptyBtn: {
+    marginTop: 12,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 20,
+    backgroundColor: Colors.primary,
+  },
+  emptyBtnText: {
+    fontFamily: "PlusJakartaSans_700Bold",
+    fontSize: 14,
+    color: Colors.white,
   },
 });

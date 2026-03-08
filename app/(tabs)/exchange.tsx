@@ -6,8 +6,10 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  Alert,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
@@ -26,13 +28,57 @@ const ITEM_COLORS = ["#D4E6E5", "#E8D5C4", "#C4D4E8", "#D5E8C4", "#E8E4C4"];
 
 export default function ExchangeScreen() {
   const insets = useSafeAreaInsets();
-  const { swapRequests } = useApp();
+  const { swapRequests, updateSwapStatus } = useApp();
   const [activeTab, setActiveTab] = useState<Tab>("active");
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
 
   const activeSwaps = swapRequests.filter((s) => s.status === "pending" || s.status === "confirmed");
   const historySwaps = swapRequests.filter((s) => s.status === "completed" || s.status === "cancelled");
+
+  const handleMessage = (swap: typeof swapRequests[0]) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.push({
+      pathname: "/chat",
+      params: { swapId: swap.id, otherName: swap.otherUserName },
+    });
+  };
+
+  const handleConfirmPickup = (swap: typeof swapRequests[0]) => {
+    Alert.alert(
+      "Confirm Pickup",
+      `Mark "${swap.itemTitle}" as picked up and complete this swap?`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Confirm",
+          onPress: () => {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+            updateSwapStatus(swap.id, "completed");
+            Alert.alert("Swap Complete!", "This exchange has been marked as completed.");
+          },
+        },
+      ]
+    );
+  };
+
+  const handleCancelSwap = (swap: typeof swapRequests[0]) => {
+    Alert.alert(
+      "Cancel Swap",
+      `Are you sure you want to cancel the swap for "${swap.itemTitle}"?`,
+      [
+        { text: "Keep", style: "cancel" },
+        {
+          text: "Cancel Swap",
+          style: "destructive",
+          onPress: () => {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+            updateSwapStatus(swap.id, "cancelled");
+          },
+        },
+      ]
+    );
+  };
 
   const renderActiveCard = (swap: typeof swapRequests[0], index: number) => {
     const config = STATUS_CONFIG[swap.status as keyof typeof STATUS_CONFIG];
@@ -70,33 +116,57 @@ export default function ExchangeScreen() {
         </View>
 
         <View style={styles.activeCardActions}>
-          <TouchableOpacity
-            style={styles.messageBtnPrimary}
-            activeOpacity={0.85}
-            onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
-          >
-            <Ionicons name="chatbubble-outline" size={16} color={Colors.white} />
-            <Text style={styles.messageBtnText}>
-              {swap.status === "confirmed" ? "Confirm Pickup" : `Message ${swap.otherUserName.split(" ")[0]}`}
-            </Text>
-          </TouchableOpacity>
+          {swap.status === "confirmed" ? (
+            <>
+              <TouchableOpacity
+                style={styles.messageBtnPrimary}
+                activeOpacity={0.85}
+                onPress={() => handleConfirmPickup(swap)}
+              >
+                <Ionicons name="checkmark-circle-outline" size={16} color={Colors.white} />
+                <Text style={styles.messageBtnText}>Confirm Pickup</Text>
+              </TouchableOpacity>
 
-          {swap.status === "confirmed" && (
-            <TouchableOpacity
-              style={styles.iconBtn}
-              activeOpacity={0.8}
-              onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
-            >
-              <Ionicons name="chatbubble-outline" size={18} color={Colors.primary} />
-            </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.iconBtn}
+                activeOpacity={0.8}
+                onPress={() => handleMessage(swap)}
+              >
+                <Ionicons name="chatbubble-outline" size={18} color={Colors.primary} />
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <TouchableOpacity
+                style={styles.messageBtnPrimary}
+                activeOpacity={0.85}
+                onPress={() => handleMessage(swap)}
+              >
+                <Ionicons name="chatbubble-outline" size={16} color={Colors.white} />
+                <Text style={styles.messageBtnText}>Message {swap.otherUserName.split(" ")[0]}</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.iconBtn}
+                activeOpacity={0.8}
+                onPress={() => handleCancelSwap(swap)}
+              >
+                <Ionicons name="close" size={18} color={Colors.error} />
+              </TouchableOpacity>
+            </>
           )}
         </View>
 
         {swap.message && (
-          <View style={styles.messagePreview}>
+          <TouchableOpacity
+            style={styles.messagePreview}
+            onPress={() => handleMessage(swap)}
+            activeOpacity={0.7}
+          >
             <Ionicons name="chatbubble-ellipses-outline" size={12} color={Colors.textMuted} />
             <Text style={styles.messagePreviewText} numberOfLines={1}>{swap.message}</Text>
-          </View>
+            <Ionicons name="chevron-forward" size={14} color={Colors.textMuted} />
+          </TouchableOpacity>
         )}
       </View>
     );
@@ -105,9 +175,15 @@ export default function ExchangeScreen() {
   const renderHistoryCard = (swap: typeof swapRequests[0], index: number) => {
     const daysAgo = Math.floor((Date.now() - new Date(swap.createdAt).getTime()) / 86400000);
     const cardColor = ITEM_COLORS[index % ITEM_COLORS.length];
+    const isCancelled = swap.status === "cancelled";
 
     return (
-      <View key={swap.id} style={styles.historyCard}>
+      <TouchableOpacity
+        key={swap.id}
+        style={styles.historyCard}
+        activeOpacity={0.8}
+        onPress={() => handleMessage(swap)}
+      >
         <View style={[styles.historyThumbnail, { backgroundColor: cardColor }]}>
           <Ionicons
             name={swap.itemTitle.toLowerCase().includes("book") || swap.itemTitle.toLowerCase().includes("textbook") || swap.itemTitle.toLowerCase().includes("calculus") ? "book-outline" : "shirt-outline"}
@@ -118,11 +194,15 @@ export default function ExchangeScreen() {
         <View style={styles.historyInfo}>
           <Text style={styles.historyTitle} numberOfLines={1}>{swap.itemTitle}</Text>
           <Text style={styles.historyMeta}>
-            Exchanged with {swap.otherUserName} • {daysAgo === 0 ? "Today" : daysAgo === 1 ? "1 day ago" : `${daysAgo} days ago`}
+            {isCancelled ? "Cancelled" : `Exchanged with ${swap.otherUserName}`} {"\u2022"} {daysAgo === 0 ? "Today" : daysAgo === 1 ? "1 day ago" : `${daysAgo} days ago`}
           </Text>
         </View>
-        <Ionicons name="checkmark-circle" size={22} color={Colors.success} />
-      </View>
+        <Ionicons
+          name={isCancelled ? "close-circle" : "checkmark-circle"}
+          size={22}
+          color={isCancelled ? Colors.error : Colors.success}
+        />
+      </TouchableOpacity>
     );
   };
 
@@ -167,6 +247,13 @@ export default function ExchangeScreen() {
                 <Ionicons name="swap-horizontal-outline" size={48} color={Colors.textMuted} />
                 <Text style={styles.emptyTitle}>No active exchanges</Text>
                 <Text style={styles.emptySubtitle}>Browse listings to start your first swap</Text>
+                <TouchableOpacity
+                  style={styles.browseBtn}
+                  onPress={() => router.push("/(tabs)/discover")}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.browseBtnText}>Browse Listings</Text>
+                </TouchableOpacity>
               </View>
             ) : (
               <View style={styles.cardsList}>
@@ -212,7 +299,6 @@ const styles = StyleSheet.create({
     color: Colors.text,
     letterSpacing: -0.5,
   },
-
   tabBar: {
     flexDirection: "row",
     paddingHorizontal: 20,
@@ -254,7 +340,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: Colors.white,
   },
-
   scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 4,
@@ -269,7 +354,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     paddingHorizontal: 4,
   },
-
   cardsList: {
     gap: 12,
   },
@@ -351,7 +435,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
-
   activeCardActions: {
     flexDirection: "row",
     gap: 8,
@@ -377,14 +460,13 @@ const styles = StyleSheet.create({
     color: Colors.white,
   },
   iconBtn: {
-    width: 42,
-    height: 42,
+    width: 44,
+    height: 44,
     backgroundColor: `${Colors.primary}12`,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
   },
-
   messagePreview: {
     flexDirection: "row",
     alignItems: "center",
@@ -400,7 +482,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontStyle: "italic",
   },
-
   historyList: {
     gap: 8,
   },
@@ -435,7 +516,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: Colors.textSecondary,
   },
-
   emptyState: {
     alignItems: "center",
     paddingVertical: 60,
@@ -452,5 +532,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textMuted,
     textAlign: "center",
+  },
+  browseBtn: {
+    marginTop: 12,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 20,
+    backgroundColor: Colors.primary,
+  },
+  browseBtnText: {
+    fontFamily: "PlusJakartaSans_700Bold",
+    fontSize: 14,
+    color: Colors.white,
   },
 });

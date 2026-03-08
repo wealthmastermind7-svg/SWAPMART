@@ -6,73 +6,20 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
-  FlatList,
   Animated,
   Platform,
   Dimensions,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
+import { useApp } from "@/contexts/AppContext";
 import * as Haptics from "expo-haptics";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
 type Category = "all" | "books" | "uniforms" | "new" | "local";
-
-const DISCOVER_ITEMS = [
-  {
-    id: "1",
-    title: "Primary School Blazer",
-    subtitle: "Grade A • Size 8",
-    location: "North London, UK",
-    tag: "NEARBY",
-    wide: true,
-    color: "#D4E6E5",
-  },
-  {
-    id: "2",
-    title: "Physics Textbook",
-    subtitle: "New condition",
-    location: "Cambridge, UK",
-    color: "#E8D5C4",
-  },
-  {
-    id: "3",
-    title: "Navy Cardigan",
-    subtitle: "Good condition",
-    location: "Oxford, UK",
-    color: "#C4D4E8",
-  },
-  {
-    id: "4",
-    title: "Hardback Novels",
-    subtitle: "",
-    location: "Cambridge Area",
-    color: "#D5E8C4",
-  },
-  {
-    id: "5",
-    title: "Art Supplies",
-    subtitle: "",
-    location: "Oxford Area",
-    color: "#E8E4C4",
-  },
-  {
-    id: "6",
-    title: "Science Kit Gr.8",
-    subtitle: "Like new",
-    location: "Leeds, UK",
-    color: "#E8C4D5",
-  },
-  {
-    id: "7",
-    title: "PE Kit Blue",
-    subtitle: "Size S",
-    location: "Bristol, UK",
-    color: "#C4E8E1",
-  },
-];
 
 const CATEGORIES: { id: Category; label: string }[] = [
   { id: "all", label: "All" },
@@ -83,9 +30,9 @@ const CATEGORIES: { id: Category; label: string }[] = [
 ];
 
 const FEATURED_CARDS = [
-  { title: "Rare Edition:\nThe Great Gatsby", subtitle: "1950s Golden Shimmer Edition", badge: "Rare Find" },
-  { title: "School Uniform Size M", subtitle: "Navy blazer, excellent condition", badge: "Featured" },
-  { title: "GCSE Study Pack", subtitle: "Complete set, all subjects", badge: "Popular" },
+  { id: "d2", title: "Rare Edition:\nThe Great Gatsby", subtitle: "1950s Golden Shimmer Edition", badge: "Rare Find" },
+  { id: "d1", title: "School Uniform Size M", subtitle: "Navy blazer, excellent condition", badge: "Featured" },
+  { id: "d4", title: "GCSE Study Pack", subtitle: "Complete set, all subjects", badge: "Popular" },
 ];
 
 function FeaturedStack() {
@@ -120,6 +67,10 @@ function FeaturedStack() {
         activeOpacity={0.9}
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          router.push({ pathname: "/item-detail", params: { id: card.id, source: "discover" } });
+        }}
+        onLongPress={() => {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
           setActiveCard((prev) => (prev + 1) % FEATURED_CARDS.length);
         }}
       >
@@ -273,63 +224,25 @@ const featuredStyles = StyleSheet.create({
 
 export default function DiscoverScreen() {
   const insets = useSafeAreaInsets();
+  const { discoverItems } = useApp();
   const [activeCategory, setActiveCategory] = useState<Category>("all");
   const [searchText, setSearchText] = useState("");
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
 
-  const filteredItems = DISCOVER_ITEMS.filter((item) => {
+  const filteredItems = discoverItems.filter((item) => {
     if (searchText && !item.title.toLowerCase().includes(searchText.toLowerCase())) return false;
+    if (activeCategory === "all") return true;
+    if (activeCategory === "books") return item.category === "books";
+    if (activeCategory === "uniforms") return item.category === "uniforms";
+    if (activeCategory === "new") return item.condition === "New" || item.condition === "Like New";
+    if (activeCategory === "local") return item.location.toLowerCase().includes("london") || item.location.toLowerCase().includes("local");
     return true;
   });
 
-  const renderItem = ({ item, index }: { item: typeof DISCOVER_ITEMS[0]; index: number }) => {
-    if (item.wide) {
-      return (
-        <TouchableOpacity
-          style={[styles.wideCard, { backgroundColor: item.color }]}
-          activeOpacity={0.85}
-          onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
-        >
-          <View style={styles.wideCardContent}>
-            <View style={styles.wideCardLeft}>
-              <Text style={styles.wideCardTitle} numberOfLines={1}>{item.title}</Text>
-              <Text style={styles.wideCardSubtitle}>{item.subtitle}</Text>
-              <View style={styles.locationRow}>
-                <Ionicons name="location-outline" size={11} color={Colors.textSecondary} />
-                <Text style={styles.locationText}>{item.location}</Text>
-              </View>
-            </View>
-            {item.tag && (
-              <View style={styles.nearbyTag}>
-                <Text style={styles.nearbyTagText}>{item.tag}</Text>
-              </View>
-            )}
-          </View>
-        </TouchableOpacity>
-      );
-    }
-
-    return (
-      <TouchableOpacity
-        style={[styles.gridCard, { backgroundColor: item.color }]}
-        activeOpacity={0.85}
-        onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
-      >
-        <View style={styles.gridCardInner}>
-          <View style={styles.gridCardIcon}>
-            {item.title.toLowerCase().includes("book") || item.title.toLowerCase().includes("novel") || item.title.toLowerCase().includes("science") || item.title.toLowerCase().includes("art") ? (
-              <Ionicons name="book-outline" size={28} color={`${Colors.primary}80`} />
-            ) : (
-              <MaterialCommunityIcons name="tshirt-crew-outline" size={28} color={`${Colors.primary}80`} />
-            )}
-          </View>
-          <Text style={styles.gridCardTitle} numberOfLines={2}>{item.title}</Text>
-          {item.subtitle ? <Text style={styles.gridCardSubtitle}>{item.subtitle}</Text> : null}
-          <Text style={styles.gridCardLocation} numberOfLines={1}>{item.location}</Text>
-        </View>
-      </TouchableOpacity>
-    );
+  const handleItemPress = (itemId: string) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.push({ pathname: "/item-detail", params: { id: itemId, source: "discover" } });
   };
 
   return (
@@ -350,7 +263,13 @@ export default function DiscoverScreen() {
             </TouchableOpacity>
           )}
         </View>
-        <TouchableOpacity style={styles.filterBtn} onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}>
+        <TouchableOpacity
+          style={styles.filterBtn}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            router.push("/post-request");
+          }}
+        >
           <Ionicons name="options-outline" size={20} color={Colors.primary} />
         </TouchableOpacity>
       </View>
@@ -389,24 +308,82 @@ export default function DiscoverScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Recommended for You</Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => { setActiveCategory("all"); setSearchText(""); }}>
               <Text style={styles.seeAll}>See all</Text>
             </TouchableOpacity>
           </View>
 
           <View style={styles.grid}>
-            {filteredItems.map((item, index) => (
-              <View key={item.id} style={item.wide ? styles.wideCardWrapper : styles.gridCardWrapper}>
-                {renderItem({ item, index })}
-              </View>
-            ))}
+            {filteredItems.map((item) => {
+              if (item.wide) {
+                return (
+                  <View key={item.id} style={styles.wideCardWrapper}>
+                    <TouchableOpacity
+                      style={[styles.wideCard, { backgroundColor: item.color }]}
+                      activeOpacity={0.85}
+                      onPress={() => handleItemPress(item.id)}
+                    >
+                      <View style={styles.wideCardContent}>
+                        <View style={styles.wideCardLeft}>
+                          <Text style={styles.wideCardTitle} numberOfLines={1}>{item.title}</Text>
+                          <Text style={styles.wideCardSubtitle}>{item.subtitle}</Text>
+                          <View style={styles.locationRow}>
+                            <Ionicons name="location-outline" size={11} color={Colors.textSecondary} />
+                            <Text style={styles.locationText}>{item.location}</Text>
+                          </View>
+                        </View>
+                        {item.tag && (
+                          <View style={styles.nearbyTag}>
+                            <Text style={styles.nearbyTagText}>{item.tag}</Text>
+                          </View>
+                        )}
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                );
+              }
+
+              return (
+                <View key={item.id} style={styles.gridCardWrapper}>
+                  <TouchableOpacity
+                    style={[styles.gridCard, { backgroundColor: item.color }]}
+                    activeOpacity={0.85}
+                    onPress={() => handleItemPress(item.id)}
+                  >
+                    <View style={styles.gridCardInner}>
+                      <View style={styles.gridCardIcon}>
+                        {item.category === "books" ? (
+                          <Ionicons name="book-outline" size={28} color={`${Colors.primary}80`} />
+                        ) : (
+                          <MaterialCommunityIcons name="tshirt-crew-outline" size={28} color={`${Colors.primary}80`} />
+                        )}
+                      </View>
+                      <Text style={styles.gridCardTitle} numberOfLines={2}>{item.title}</Text>
+                      {item.subtitle ? <Text style={styles.gridCardSubtitle}>{item.subtitle}</Text> : null}
+                      <Text style={styles.gridCardLocation} numberOfLines={1}>{item.location}</Text>
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              );
+            })}
           </View>
+
+          {filteredItems.length === 0 && (
+            <View style={styles.noResults}>
+              <Ionicons name="search-outline" size={40} color={Colors.textMuted} />
+              <Text style={styles.noResultsText}>No items found</Text>
+              <Text style={styles.noResultsHint}>Try a different search or category</Text>
+            </View>
+          )}
         </View>
 
         <TouchableOpacity
           style={styles.requestBanner}
           activeOpacity={0.85}
-          onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            router.push("/post-request");
+          }}
         >
           <View style={styles.requestBannerLeft}>
             <Text style={styles.requestBannerTitle}>Need something specific?</Text>
@@ -462,7 +439,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   categories: {
     marginTop: 8,
   },
@@ -488,7 +464,6 @@ const styles = StyleSheet.create({
   categoryTextActive: {
     color: Colors.white,
   },
-
   section: {
     marginTop: 16,
   },
@@ -510,7 +485,6 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     opacity: 0.7,
   },
-
   grid: {
     paddingHorizontal: 16,
     flexDirection: "row",
@@ -523,7 +497,6 @@ const styles = StyleSheet.create({
   gridCardWrapper: {
     width: (SCREEN_WIDTH - 44) / 2,
   },
-
   wideCard: {
     borderRadius: 18,
     overflow: "hidden",
@@ -570,7 +543,6 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     textTransform: "uppercase",
   },
-
   gridCard: {
     borderRadius: 18,
     overflow: "hidden",
@@ -609,7 +581,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: Colors.textSecondary,
   },
-
   requestBanner: {
     marginHorizontal: 16,
     marginTop: 16,
@@ -641,5 +612,20 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
     alignItems: "center",
     justifyContent: "center",
+  },
+  noResults: {
+    alignItems: "center",
+    paddingVertical: 40,
+    gap: 8,
+  },
+  noResultsText: {
+    fontFamily: "PlusJakartaSans_700Bold",
+    fontSize: 16,
+    color: Colors.text,
+  },
+  noResultsHint: {
+    fontFamily: "PlusJakartaSans_400Regular",
+    fontSize: 13,
+    color: Colors.textMuted,
   },
 });

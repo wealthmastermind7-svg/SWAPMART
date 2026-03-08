@@ -9,11 +9,13 @@ import {
   Dimensions,
   Platform,
   Animated,
+  Alert,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import * as Location from "expo-location";
 import { Colors } from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
 import type { ItemCategory } from "@/contexts/AppContext";
@@ -284,7 +286,15 @@ export default function OnboardingScreen() {
 
               <View style={[styles.bottomArea, { paddingBottom: bottomPad + 32 }]}>
                 {renderProgress(4)}
-                <TouchableOpacity style={styles.primaryBtn} onPress={goNext} activeOpacity={0.85}>
+                <TouchableOpacity style={styles.primaryBtn} onPress={async () => {
+                  try {
+                    const { status } = await Location.requestForegroundPermissionsAsync();
+                    if (status === "granted") {
+                      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+                    }
+                  } catch (_) {}
+                  goNext();
+                }} activeOpacity={0.85}>
                   <Text style={styles.primaryBtnText}>Enable Location Access</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.skipLink} onPress={goNext}>
@@ -429,7 +439,19 @@ export default function OnboardingScreen() {
 
               <View style={[styles.bottomArea, { paddingBottom: bottomPad + 32 }]}>
                 {renderProgress(8)}
-                <TouchableOpacity style={styles.primaryBtn} onPress={() => { setNotificationsEnabled(true); goNext(); }} activeOpacity={0.85}>
+                <TouchableOpacity style={styles.primaryBtn} onPress={async () => {
+                  if (Platform.OS !== "web") {
+                    try {
+                      const { default: Notifications } = await import("expo-notifications");
+                      const { status } = await Notifications.requestPermissionsAsync();
+                      if (status === "granted") {
+                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+                      }
+                    } catch (_) {}
+                  }
+                  setNotificationsEnabled(true);
+                  goNext();
+                }} activeOpacity={0.85}>
                   <Text style={styles.primaryBtnText}>Enable Notifications</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.skipLink} onPress={goNext}>
