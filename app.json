@@ -1,26 +1,31 @@
 {
   "expo": {
-    "name": "My App",
-    "slug": "my-app",
+    "name": "SwapMart",
+    "slug": "uniforms-books-swap-marketplace",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "swapmart",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F5F5F0"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.myapp"
+      "bundleIdentifier": "com.atlas.uniformsandbooksswapmarketplacev2d0",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "This app accesses your photo library to let you add photos to your listings.",
+        "NSCameraUsageDescription": "This app uses your camera to take photos of items you want to list.",
+        "NSLocationWhenInUseUsageDescription": "This app uses your location to show nearby swap listings."
+      }
     },
     "android": {
-      "package": "com.myapp",
+      "package": "com.atlas.uniformsandbooksswapmarketplacev2d0",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F5F5F0",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
