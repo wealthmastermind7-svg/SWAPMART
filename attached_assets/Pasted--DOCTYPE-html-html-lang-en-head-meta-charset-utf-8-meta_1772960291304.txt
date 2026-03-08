@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4b7c7b",
+                        "background-light": "#f5f5f0",
+                        "background-dark": "#161c1b",
+                        "neutral-soft": "#efece5",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto">
+<!-- Status Bar Spacer (iOS Style) -->
+<div class="h-12 w-full"></div>
+<!-- Main Content Area -->
+<div class="flex flex-1 flex-col items-center justify-center px-8 text-center">
+<!-- Hero Visual Area: Avatar Cloud -->
+<div class="relative w-full flex flex-col items-center justify-center mb-8">
+<!-- Avatar Cloud Pattern -->
+<div class="flex items-center justify-center -space-x-3 mb-6">
+<div class="z-0 overflow-visible w-[44px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-background-light dark:border-background-dark bg-neutral-soft text-primary rounded-full flex items-center justify-center size-12 border-4" data-alt="User avatar icon stylized portrait profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEQRRAuF74vj_jHWZJn0CllWMlSjO4U2hiLQs82YSZECsoDb_AAE2DEkWJNgDdePJ12jw_rAhefIJ56fm9TK8522E1anOXScPsPI_rTT-jx7QI-RXq7UND_Q_Ris865Pvy3q8puPtXAd-hG2LZ2SPLfdWIzY7snlF1aT_ReMn41LqzsPsA_Bxecj9wCCKAqcHL3bsEVgvUOCHqjISpk1CiZoq4Dyq6sPqmIw27PVBt9qkNmB2dF1oEFffNOrqtVRfJNwNSOAmTvmQ");'></div>
+</div>
+<div class="z-10 overflow-visible w-[44px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-background-light dark:border-background-dark bg-primary text-white rounded-full flex items-center justify-center size-12 border-4" data-alt="User avatar icon stylized portrait profile primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqtDtqRepRvtHCScpLT3mCQyaShWTSXzBI-86jd7iqnPTOoIkL-VAEIcsQU4VMlkU02kQFetlNNqZksCyHiAgJeemcaq1QzrRs_-zspP75b55NtF_-9R__MJ74RNE5EpBNkeWba3OlsLE1inGYB_wbAQfTtab76SRc0r-7FA1uDpjZPeM12NUVE-Gn5XRrp4OMZn6emuMIFgYXBCqTuslU6rF0lcwb-1vhj4rfzPT6GGj3I2mJWy7V9CcUGzBb5BMw857ISHSEi6o");'></div>
+</div>
+<div class="z-20 overflow-visible w-[44px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-background-light dark:border-background-dark bg-neutral-soft text-primary rounded-full flex items-center justify-center size-12 border-4" data-alt="User avatar icon stylized portrait profile soft" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBplwQ3zEpfyQ1wLkYINF9gTe4ziGg-3AQOgQbP9UdKsiHpLIBu9DnizuHUUtTyyfy_AHIDd51FTvY3lV0Sr3jr_5AMuEHmmb8GoNJ5u-tSHbCvxvh1VGeCORsqbQaK_QRLChjoJF6ARWeUBXQWJLibSLKuJg8jjySGmHlz2u_vaqCPC6ZxwdM9cEpocoJlurvPZU4KHvnSXju1bp1VLd8DfPHbei6Stnf0BXPoV729WC-msh7qPipn7esOcpxE34LA9bkdNcEiM0g");'></div>
+</div>
+<div class="z-10 overflow-visible w-[44px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-background-light dark:border-background-dark bg-primary text-white rounded-full flex items-center justify-center size-12 border-4" data-alt="User avatar icon stylized portrait profile primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAAolWpI5lxHyclgX1tEs1c_1kBEPioZVQdhIRADA__zYzGeZVnvHUiL9Z_1MIE5Nl1_p_SLXDnMfoyonm7wGOGJUguQN2LeP8joMLJALkKF_KINE5pPoQ-FyOfFCuv-UnHk62SMpY4ElFdiVEXkiimSkfW3iUmE8Q6XwtLkC6tNdjMyfz4LP2VH3tqdt-dpRTFC3vdH7beF9NcHRc7LYMu1JMcilmOVXSXLiKJqE19wAFeaSEfVEnxrn-WoqZOkCjksRDD9EbSUN4");'></div>
+</div>
+<div class="z-0 overflow-visible w-[44px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-background-light dark:border-background-dark bg-neutral-soft text-primary rounded-full flex items-center justify-center size-12 border-4" data-alt="User avatar icon stylized portrait profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOCoWCXxRW9MGvfa7oVQktYRc3vSD9oYfY0yiDWkdVp2OySzpqI_IWAdmeBecdu82cra0U5SABbI4IbJqQZ-Zxk8qC29dZaJGSu8IH4dAImoG7WXxvqCRXlKZBXpanGzF03uwTjKeDFknGRKhpprP5PkqwthTJi6wDxSs4ntQTKBpdirSoS4X6JN5_ejSlQwEob8PLHAdGtRllxzl2PHin9SWUWW6C4_ojxhV_s-XKMw3NedPCEOEoJjPxu5jOTP7OFsaXemREk5Q");'></div>
+</div>
+</div>
+<!-- Main Statistic -->
+<h1 class="text-primary tracking-tight text-[56px] font-extrabold leading-none">
+                    50,000+
+                </h1>
+<p class="text-primary/80 dark:text-slate-300 text-lg font-medium mt-2">
+                    users in your local area
+                </p>
+</div>
+<!-- Text Content -->
+<div class="space-y-4 max-w-xs">
+<h2 class="text-slate-900 dark:text-slate-100 tracking-tight text-[32px] font-bold leading-tight">
+                    Join Our Thriving Community
+                </h2>
+<p class="text-slate-600 dark:text-slate-400 text-base font-normal leading-relaxed">
+                    Connect with like-minded individuals and make a difference.
+                </p>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="px-8 pb-12 w-full flex flex-col items-center">
+<!-- Progress Indicator (10 dots) -->
+<div class="flex space-x-2 mb-8 items-center justify-center">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-primary text-white font-semibold py-4 rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                Next
+            </button>
+</div>
+<!-- iOS Home Indicator Spacer -->
+<div class="h-2 w-32 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-2 opacity-30"></div>
+</div>
+</body></html>

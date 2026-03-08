@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Save More, Waste Less Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ece8",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102221",
+                        "brand-teal": "#4A7C7A",
+                        "brand-cream": "#EFECE5",
+                        "brand-soft": "#F5F5F0"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark antialiased">
+<div class="relative flex min-h-screen w-full flex-col bg-brand-soft dark:bg-background-dark overflow-x-hidden">
+<!-- Full-bleed Hero Area -->
+<div class="flex-grow flex flex-col justify-center">
+<div class="@container w-full">
+<div class="px-0 @[480px]:px-4">
+<div class="relative w-full aspect-[4/5] bg-center bg-no-repeat bg-cover flex flex-col justify-center items-center overflow-hidden bg-brand-cream dark:bg-slate-800/50 @[480px]:rounded-xl" data-alt="Illustration of recycled books and uniforms with icons showing savings" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAm6xlxN1pl-3-SiK4XZ-3UeOpLFkkcd1en4xZqCSQ9F-vOsWTakrMDkpNueJ4UxTjLeyJJGVnYfvJSxdqx7iTd8hKQwwRixonfWH3RJVlrgqEbpFaQLlLCwAxmG1IEY7JtkynKsQpzJksdjm5GAjgkG1j0gU4uij0qMWBPkmgaGOyPL75UVh20fu7lXSZJIEz7wFGsPn9Al7CWGlOezmyLXDShM4nxC5HAjBJNrcuz5qdkSnL9W-ZiWKjvUAiVWIkGjA-Dzuudb0M");'>
+<!-- Graphic Overlay (Conceptual comparison graphics) -->
+<div class="absolute inset-0 bg-brand-teal/10 flex items-center justify-center p-8">
+<div class="grid grid-cols-2 gap-6 w-full max-w-sm">
+<div class="bg-white/90 dark:bg-slate-900/90 p-6 rounded-xl shadow-sm flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-brand-teal text-4xl" data-icon="payments">payments</span>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Money Saved</span>
+</div>
+<div class="bg-white/90 dark:bg-slate-900/90 p-6 rounded-xl shadow-sm flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-brand-teal text-4xl" data-icon="recycled_ops">recycling</span>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Items Reused</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="px-6 pt-10 pb-6 text-center">
+<h1 class="text-slate-900 dark:text-slate-100 tracking-tight text-[32px] font-bold leading-tight pb-3">
+                    Save More, Waste Less
+                </h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg font-normal leading-relaxed max-w-xs mx-auto">
+                    Unlock value from your unused items and find what you need.
+                </p>
+</div>
+</div>
+<!-- Footer Section (Progress & CTA) -->
+<div class="px-6 pb-12 pt-4 flex flex-col items-center gap-8">
+<!-- 10-dot Progress Indicator -->
+<div class="flex flex-row items-center justify-center gap-2">
+<div class="h-2 w-2 rounded-full bg-brand-teal dark:bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-brand-teal/20 dark:bg-primary/20"></div>
+</div>
+<!-- CTA Button -->
+<div class="w-full max-w-sm">
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-5 bg-brand-teal dark:bg-primary text-white dark:text-background-dark text-lg font-bold leading-normal tracking-wide shadow-lg active:scale-95 transition-transform">
+<span class="truncate">Next</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

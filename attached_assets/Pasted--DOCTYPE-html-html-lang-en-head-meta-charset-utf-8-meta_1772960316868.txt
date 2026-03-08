@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A7C7A",
+              "background-light": "#F5F5F0",
+              "background-dark": "#12201f",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Name Entry Onboarding</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-4">
+<!-- iOS Container Simulation -->
+<div class="w-full max-w-[400px] min-h-[800px] flex flex-col justify-between p-8 bg-background-light dark:bg-background-dark relative overflow-hidden">
+<!-- Top Section: Visual & Text -->
+<div class="flex flex-col items-center mt-12 w-full">
+<!-- Avatar Placeholder -->
+<div class="relative mb-10">
+<div class="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center border-4 border-white dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Minimalist abstract circular user avatar silhouette" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_b2IAkiZYKImoWbcKXQzZaPt8PlGSpa69D2c2p6q5xh6mMl1By5uDm5SbUFMVx-XGD3oWPWyGupLvPHw-0bMNNKAsSPxoMUnJEwY9ia6L32qptMWrj_TNkPmaXKucD7MWs3dFfhQ4i3dpoP--J8GUwaJRypdo6vSsSe_d_R4PoPv0V78xZfVZmCl6rhLkWtyXJLS_0aUhuwvkAD3KkhgDSYUhrKHYhM6LfV1fVRvGh0wdZE92P4EIfUEPkfFrRfqCtTTo4BTKXrI')"></div>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-2 rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</div>
+</div>
+<!-- Header -->
+<h1 class="text-3xl font-bold text-center mb-3 text-slate-900 dark:text-slate-100 leading-tight">
+                What Should We <br/>Call You?
+            </h1>
+<p class="text-slate-500 dark:text-slate-400 text-center text-base font-normal">
+                This helps personalize your experience in our swap community.
+            </p>
+<!-- Input Field Section -->
+<div class="w-full mt-10">
+<label class="block mb-2 text-sm font-semibold text-primary/80 px-1">Your Name</label>
+<div class="relative">
+<input autofocus="" class="w-full h-14 px-5 rounded-xl border-none bg-white dark:bg-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.03)] text-lg font-medium focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-slate-800 dark:text-slate-100 placeholder:text-slate-300 dark:placeholder:text-slate-600" placeholder="e.g. Sarah Jenkins" type="text"/>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Progress & Button -->
+<div class="w-full mt-auto flex flex-col items-center">
+<!-- 10-Dot Progress Indicator -->
+<div class="flex items-center justify-center gap-2 mb-8">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20 dark:bg-primary/40"></div>
+</div>
+<!-- CTA Button -->
+<button class="w-full h-14 bg-primary text-white font-bold text-lg rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-transform flex items-center justify-center gap-2 mb-4">
+                Continue
+                <span class="material-symbols-outlined font-bold">arrow_forward</span>
+</button>
+<p class="text-xs text-slate-400 dark:text-slate-500 text-center mb-4">
+                Step 9 of 10
+            </p>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,94 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#4A7C7A",
+            "background-light": "#F5F5F0",
+            "background-dark": "#12201f",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Hero Map Area -->
+<div class="relative w-full h-[55vh] flex items-center justify-center overflow-hidden">
+<!-- Fading Overlays for the "softly fades" effect -->
+<div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-background-light to-transparent z-10"></div>
+<div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background-light to-transparent z-10"></div>
+<!-- Stylized Map Visual -->
+<div class="absolute inset-0 opacity-40 grayscale" data-alt="Minimalist grayscale city map with soft streets" data-location="London" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFbku5NqS8Yt8ALQ1FOkgykJPEHLLKx8EwSDUvpaQypbHXs8Ix8mlOttOJbvDEbXMhgu2CNPEFHMqcK6NsjYtBQPZcT8WFQM7yL564ouZVk2e9ZPsdlxOJWA-WWEV93ZsezWkuvNSg98NmDu2LERKKnSBXseprsRfTMLXwpTK_sM55m3Pvs1e2UG9_y7qVuaIOC15foofmEuIf8-JPedsQS3-noyqlu3p7RwwwvhWBFDxEM4dBVZfzQwWrHThGYCt3yL3oF3u5a78"); background-size: cover; background-position: center;'>
+</div>
+<!-- Centered Illustration/Icon -->
+<div class="relative z-20 flex flex-col items-center">
+<div class="mb-8 p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-full shadow-lg">
+<span class="material-symbols-outlined text-primary text-6xl">location_on</span>
+</div>
+<!-- Floating "Pins" or "Swap Items" bubbles -->
+<div class="absolute -top-12 -left-16 bg-white dark:bg-slate-700 p-2 rounded-xl shadow-md border border-primary/10">
+<span class="material-symbols-outlined text-primary text-xl">auto_stories</span>
+</div>
+<div class="absolute top-20 -right-20 bg-white dark:bg-slate-700 p-2 rounded-xl shadow-md border border-primary/10">
+<span class="material-symbols-outlined text-primary text-xl">apparel</span>
+</div>
+<div class="absolute -bottom-16 right-4 bg-white dark:bg-slate-700 p-2 rounded-xl shadow-md border border-primary/10">
+<span class="material-symbols-outlined text-primary text-xl">menu_book</span>
+</div>
+</div>
+</div>
+<!-- Content Area -->
+<div class="relative z-20 flex flex-1 flex-col px-8 pb-12 text-center justify-end">
+<!-- Typography -->
+<div class="mb-10">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-3">
+          Swaps Near You
+        </h1>
+<p class="text-base text-slate-600 dark:text-slate-400 max-w-[280px] mx-auto leading-relaxed">
+          Connect with your local community for convenient exchanges.
+        </p>
+</div>
+<!-- Progress Indicator (10 dots) -->
+<div class="flex items-center justify-center gap-2 mb-8">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+</div>
+<!-- CTA Buttons -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-4 rounded-xl transition-colors shadow-sm">
+          Enable Location Access
+        </button>
+<button class="text-slate-500 dark:text-slate-400 font-medium text-sm hover:text-primary transition-colors py-2">
+          Maybe later
+        </button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,175 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4a7c7a",
+                        "background-light": "#f5f5f0",
+                        "surface": "#efece5",
+                        "background-dark": "#161c17",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f5f5f0;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative mx-auto min-h-screen max-w-[430px] flex flex-col bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Header Section -->
+<header class="sticky top-0 z-20 bg-background-light/80 backdrop-blur-md px-6 pt-12 pb-4">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">My Vault</h1>
+<p class="text-xs text-primary font-medium">Inventory &amp; Wishlist</p>
+</div>
+</div>
+<button class="size-10 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+</div>
+<!-- Segmented Toggle Switch -->
+<div class="flex p-1 bg-surface dark:bg-slate-800 rounded-full w-full">
+<button class="flex-1 py-2.5 px-4 rounded-full text-xs font-bold tracking-widest bg-white dark:bg-primary shadow-sm text-primary dark:text-white transition-all">
+                    MY LISTINGS
+                </button>
+<button class="flex-1 py-2.5 px-4 rounded-full text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400 hover:text-primary transition-all">
+                    MY WISHLIST
+                </button>
+</div>
+</header>
+<!-- Content Area -->
+<main class="flex-1 px-4 pb-32">
+<!-- Section Header -->
+<div class="flex items-center justify-between px-2 mb-4 mt-2">
+<h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Active Listings (4)</h2>
+<button class="text-primary text-xs font-bold flex items-center gap-1">
+                    Sort <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Items Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Item Card 1 -->
+<div class="bg-surface dark:bg-slate-800 rounded-lg overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700">
+<div class="relative aspect-square">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Classic navy blue school blazer" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjd58PzHQD9pGxVcqABlifNGhQJPsjRZrpaCFIyHYqKYonwjVvB1dhKPRtoAv7obbtiyNbrlaHOdSp6gr6XChugFcgdAjj4oc-SYJ-HV9LkGo87EkJrJP9SxMDZWbDIBsTHCbTr1Zr1ZD-PBPqH_EF8ZIgXp49qGt7-5QZcPw9JTtMJ_IXOh4LGcjx9a__YE2dIMe0w_soml6YRxgM4PnT_EOvIJMmsO4GZiBZUWZwmopuKYQNR_b6U6J0kBSJC8GNCayQoc7yq10')"></div>
+<div class="absolute top-2 right-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg">
+                            3 Requests
+                        </div>
+</div>
+<div class="p-3">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1">Navy Blazer</p>
+<p class="text-[10px] text-slate-500 font-medium">Size: Large • Condition: Excellent</p>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-surface dark:bg-slate-800 rounded-lg overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700">
+<div class="relative aspect-square">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Advanced mathematics textbook for 10th grade" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtgWf2Rx2o2s567Lp_gVcaKRz4i78Y8PNV9UDqEwjuJpRxU2l7WeX1TeONbFF_mKq10GYyCKMBUh1UN2felovm_GDJ6wdUgNFcPx_meRG_36eIqJVYK-qfs_wWmaLtAXP6Og1t11I9Kd513MuqSHXNMkJNJPUf1e8mjxJ1Q-VMxV8WFg-uNFYonT9KjXWn1KDaVLdXBeBCAn6mcgeA5dTKuZL7E_ST4xx7oMUNRoZPr10alqUPubOTZdIEjrlWEVisMmlRmUQBRJE')"></div>
+<div class="absolute top-2 right-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg">
+                            10 Views
+                        </div>
+</div>
+<div class="p-3">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1">Math Grade 10</p>
+<p class="text-[10px] text-slate-500 font-medium">Author: Pearson • Oxford Edition</p>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="bg-surface dark:bg-slate-800 rounded-lg overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700">
+<div class="relative aspect-square">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="White polo shirt with school logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFzEfcRcaxpcKfvnRAe1isMBS-7NTmJA3Tsvl-nAbq75lGbXdEG2UR5pvzWqg6Ds50CB-_n9dzKkrfUxMJEvvn5M_r9TaHDSAaRDECi4FuWGKnbuY7L84ti2TcERXX_ezb0IYgObRG8f28vLtLKWakoGmqFWfS94IBOgB0D7kL_6hC6NJdqBPE66HtDnphjyz6BTQVVLau-jAdY4pSziq6mMAIS3Ew_oXmDG0QYVvaLpSBSgYXxUOA-UmTopWkkWd7WE_Pyic0gW8')"></div>
+<div class="absolute top-2 right-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg">
+                            0 Requests
+                        </div>
+</div>
+<div class="p-3">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1">White Polo Shirt</p>
+<p class="text-[10px] text-slate-500 font-medium">Size: Medium • Used 1 year</p>
+</div>
+</div>
+<!-- Item Card 4 -->
+<div class="bg-surface dark:bg-slate-800 rounded-lg overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700">
+<div class="relative aspect-square">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="World history atlas book for students" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1zuYbgi1ADUpAqye-LpJPG1R-UTNzvfPrBNXArCBQ2yr2jccxEoVFPASgQweUZCplVSG0rYAjMQRtqNY6NGyV8g_drAmPZI5FhWs7QcioSchTfDGkn3HlyVleRzzvH6oRtDMYrmAlMJnxfDBJfHCxatOwGjJwAK2rw1vTt9ZCK3YW6O3D18HcW6y8eqE7jKvlwsPLHAYdcPl-hQuU3P8OTsOnBy7FNY8TXQ4YU_zFY8evPLHKMVSNlIsPuyvAcNmTux05q0nDqt4')"></div>
+<div class="absolute top-2 right-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg">
+                            5 Views
+                        </div>
+</div>
+<div class="p-3">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1">History Atlas</p>
+<p class="text-[10px] text-slate-500 font-medium">Edition: 2023 • Brand New</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-30">
+<button class="bg-white dark:bg-slate-800 text-primary border-2 border-primary shadow-xl rounded-full px-6 py-3 flex items-center gap-2 hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined font-bold group-hover:rotate-90 transition-transform">add</span>
+<span class="font-bold text-sm tracking-wide">List New Item</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 pt-3 pb-8 flex justify-between items-center z-40">
+<a class="flex flex-col items-center gap-1 text-slate-400 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">search</span>
+<span class="text-[10px] font-bold uppercase tracking-widest group-hover:text-primary">Discover</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">swap_horiz</span>
+<span class="text-[10px] font-bold uppercase tracking-widest group-hover:text-primary">Exchanges</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<div class="relative">
+<span class="material-symbols-outlined fill-1">inventory_2</span>
+<div class="absolute -top-1 -right-1 size-2 bg-primary rounded-full border border-white"></div>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest">Vault</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">favorite</span>
+<span class="text-[10px] font-bold uppercase tracking-widest group-hover:text-primary">Saved</span>
+</a>
+</nav>
+</div>
+
+```</body></html>

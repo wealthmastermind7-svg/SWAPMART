@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist Selection Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4a7d7b",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#161c1b",
+                        "neutral-soft": "#EFECE5",
+                        "accent-muted": "#6f7b7b"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col items-center">
+<div class="relative flex h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl">
+<!-- Top Space / Status Bar Placeholder -->
+<div class="h-12 w-full"></div>
+<!-- Hero Illustration Section -->
+<div class="@container px-6 py-4">
+<div class="w-full flex flex-col items-center justify-center aspect-square max-h-64 rounded-xl bg-primary/5 overflow-hidden">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Stylized Notebook Illustration using HTML/Tailwind -->
+<div class="absolute inset-0 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-primary/10 rotate-3"></div>
+<div class="absolute inset-0 bg-white dark:bg-slate-800 rounded-lg shadow-md border border-primary/10 -rotate-3 flex flex-col p-6 space-y-4">
+<div class="w-full h-2 bg-primary/10 rounded-full"></div>
+<div class="w-3/4 h-2 bg-primary/10 rounded-full"></div>
+<div class="w-full h-2 bg-primary/10 rounded-full"></div>
+<div class="flex items-center space-x-2 pt-2">
+<div class="w-6 h-6 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 700">check</span>
+</div>
+<div class="w-1/2 h-2 bg-primary/30 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="flex flex-col flex-1 px-8 pt-8">
+<h1 class="text-slate-900 dark:text-slate-100 tracking-tight text-3xl font-bold leading-tight text-center pb-6">
+                What's on Your Wishlist?
+            </h1>
+<!-- Selection Buttons -->
+<div class="flex flex-col gap-4 w-full">
+<button class="flex items-center justify-between w-full px-6 h-16 bg-neutral-soft dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary transition-all duration-200">
+<div class="flex items-center gap-4">
+<span class="text-2xl">📚</span>
+<span class="text-slate-900 dark:text-slate-100 text-lg font-semibold">Books</span>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-active:opacity-100">check_circle</span>
+</button>
+<button class="flex items-center justify-between w-full px-6 h-16 bg-neutral-soft dark:bg-slate-800 rounded-2xl border-2 border-transparent hover:border-primary transition-all duration-200">
+<div class="flex items-center gap-4">
+<span class="text-2xl">👕</span>
+<span class="text-slate-900 dark:text-slate-100 text-lg font-semibold">Uniforms</span>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0">check_circle</span>
+</button>
+</div>
+<button class="mt-6 text-accent-muted dark:text-slate-400 text-sm font-medium hover:underline text-center">
+                I'm open to anything
+            </button>
+</div>
+<!-- Bottom Navigation / Progress Area -->
+<div class="px-8 pb-12 pt-4 flex flex-col items-center space-y-8">
+<!-- 10-Dot Progress Indicator -->
+<div class="flex gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/20 dark:bg-slate-700"></div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-primary text-white py-4 rounded-full font-bold text-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-transform">
+                Continue
+            </button>
+</div>
+<!-- Home Indicator (iOS style) -->
+<div class="flex justify-center pb-2">
+<div class="w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+</div>
+</div>
+</body></html>

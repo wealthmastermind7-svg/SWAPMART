@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4b7c7b",
+              "background-light": "#f5f5f0",
+              "background-dark": "#161c1b",
+              "neutral-soft": "#efece5",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark shadow-sm">
+<div class="flex items-center p-6 pb-2 justify-between">
+<button class="text-primary flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+<div class="flex flex-col items-center px-6 pt-4">
+<h1 class="text-slate-900 dark:text-slate-100 tracking-tight text-[32px] font-bold leading-tight text-center pb-8">
+                What Do You Have to Share?
+            </h1>
+<div class="w-full aspect-square max-w-[280px] relative mb-8">
+<div class="absolute inset-0 bg-primary/5 rounded-full flex items-center justify-center">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="Hand placing a book and uniform into a share icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFQRYxVbfQNVU4Tpr41_bwdW0sDwcPBwUt2L0cqa1vVGRazXR-cfkF3msco7eXnMg8K3mjQEGL2jJBr4hWwDWUpBr_coxTQjOlAJTglraKHJHFUYJ1JHOgPbyCMhEfudKN3YuMfQOUZkBp1epxHQD0TgloI8unJM1KAeM0E1gOm_ji2X6k-kERczItVm6yGGFy7Tjo--RHQDXhgK89ROwx2Igm3_l5lD64SC5mk2Y7KVKQJH6-4d1Zd9vnCW40UeQMI-qRM0HbgOo");'>
+</div>
+</div>
+</div>
+<div class="w-full flex flex-col gap-4 mb-8">
+<button class="flex items-center gap-4 w-full h-16 px-6 bg-neutral-soft dark:bg-primary/20 rounded-xl border border-transparent hover:border-primary transition-all group">
+<span class="text-2xl">📚</span>
+<span class="flex-1 text-left text-slate-900 dark:text-slate-100 font-semibold text-lg">My Books</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">check_circle</span>
+</button>
+<button class="flex items-center gap-4 w-full h-16 px-6 bg-neutral-soft dark:bg-primary/20 rounded-xl border border-transparent hover:border-primary transition-all group">
+<span class="text-2xl">👕</span>
+<span class="flex-1 text-left text-slate-900 dark:text-slate-100 font-semibold text-lg">My Uniforms</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">check_circle</span>
+</button>
+<button class="mt-2 text-primary/70 dark:text-primary/90 text-sm font-medium hover:text-primary transition-colors text-center">
+                    Just browsing for now
+                </button>
+</div>
+</div>
+<div class="mt-auto px-6 pb-12 flex flex-col items-center gap-6">
+<div class="flex gap-1.5 justify-center items-center">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+</div>
+<button class="flex w-full items-center justify-center rounded-xl h-14 px-5 bg-primary text-white text-lg font-bold shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+                Continue
+            </button>
+</div>
+</div>
+</body></html>

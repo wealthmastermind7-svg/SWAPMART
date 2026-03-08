@@ -1,0 +1,107 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Swaps Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4b7c7b",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#161c1b",
+                        "accent-neutral": "#EFECE5",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .organic-gradient {
+            background: linear-gradient(135deg, #F5F5F0 0%, #E0E0D8 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark flex justify-center items-center min-h-screen p-0 m-0">
+<!-- Main Phone Container -->
+<div class="relative flex h-[844px] w-[390px] flex-col organic-gradient dark:bg-background-dark group/design-root overflow-hidden shadow-2xl rounded-[3rem] border-[8px] border-slate-900/5">
+<!-- Status Bar Space (iOS Feel) -->
+<div class="h-12 w-full"></div>
+<!-- Content Wrapper -->
+<div class="flex-1 flex flex-col justify-between">
+<!-- Hero Illustration Area -->
+<div class="@container px-6 pt-8">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden rounded-xl bg-white/40 backdrop-blur-sm border border-white/20">
+<!-- Placeholder for stylized flat illustration -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Flat illustration of stacked books and neatly folded school uniforms" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBYBuDDk8a6Dd1km1KSyF6I2pTRBvgM0T_5v-aEybuMmQJbOiuOmkPkxE3my-odxRNml_FQey1BOKZrG9YZk-5XhPhT9e1EOQ8Abftm9gNxLMOI1j42dgmvWZZN-8XTqprXLSGOZM5_UqKGiuyw4q_C4hAY6ZJjfP0UaB3McHQ_FWy0fTXXBip8AeYt2bhgxanqTmNMiEjG0UGzNqNTr1zHIk-TYU1x6NQ4bNw6BMeFwf6a85oFE-IXYt6dD6VQWqFvtEDEezT7EP0");'>
+</div>
+<!-- Overlapping elements simulated with divs for an organic feel if image fails -->
+<div class="relative z-10 w-48 h-64 bg-primary rounded-lg shadow-lg rotate-[-6deg] flex items-end p-4 border-2 border-primary/20">
+<div class="w-full h-1 bg-accent-neutral/30 rounded-full mb-2"></div>
+<div class="w-2/3 h-1 bg-accent-neutral/30 rounded-full mb-8"></div>
+</div>
+<div class="absolute z-20 w-52 h-40 bg-accent-neutral rounded-lg shadow-xl rotate-[12deg] translate-y-12 flex flex-col justify-center items-center gap-2 border border-primary/10">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">apparel</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Typography Section -->
+<div class="px-8 pt-12 text-center">
+<h1 class="text-slate-900 dark:text-slate-100 tracking-tight text-[36px] font-bold leading-[1.1] mb-4 font-display">
+                    Smart Swaps Await
+                </h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg font-normal leading-relaxed px-2">
+                    Connect, exchange, and declutter with ease.
+                </p>
+</div>
+<!-- Bottom Interaction Area -->
+<div class="pb-12 px-8 flex flex-col items-center">
+<!-- Progress Indicators (10 dots) -->
+<div class="flex flex-row items-center justify-center gap-2.5 mb-10">
+<div class="h-2 w-2 rounded-full bg-primary shadow-sm shadow-primary/40"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/20"></div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-16 bg-primary hover:bg-primary/90 text-white rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-primary/20 group">
+<span class="text-lg font-bold tracking-wide font-display">Get Started</span>
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<!-- iOS Home Indicator -->
+<div class="mt-8 w-32 h-1.5 bg-slate-900/10 dark:bg-slate-100/10 rounded-full"></div>
+</div>
+</div>
+</div>
+
+```</body></html>

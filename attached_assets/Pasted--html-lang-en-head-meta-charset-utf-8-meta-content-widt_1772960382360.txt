@@ -1,0 +1,170 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4b7c7b",
+                        "background-light": "#f5f5f0",
+                        "surface": "#efece5",
+                        "background-dark": "#161c1b",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Exchange Activity</h2>
+<div class="size-10"></div> <!-- Spacer for symmetry -->
+</header>
+<!-- Tabs -->
+<div class="px-4">
+<div class="flex border-b border-primary/10 gap-8">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">Active</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">History</p>
+</a>
+</div>
+</div>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto px-4 pb-20">
+<!-- Active Exchanges Section -->
+<h3 class="text-slate-500 dark:text-slate-400 text-xs font-bold leading-tight tracking-[0.1em] py-6 uppercase">Active Exchanges</h3>
+<div class="flex flex-col gap-4">
+<!-- Card 1 -->
+<div class="flex flex-col gap-4 rounded-lg bg-surface dark:bg-slate-800 p-4 shadow-sm border border-primary/5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-amber-500"></span>
+<p class="text-amber-600 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider">Pending</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-base font-bold leading-tight">Chemistry 101 Textbook</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="size-6 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Profile picture of Sarah J." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBexFjlwADJj1nO0vgD3CNfyXNT7cPVpVU_W27Lzq0ThHIHDBSBYjVJzXumTS06o_8VOFsADnBk5XJU2060_DstxIMMTtzVzLIf38KnxZ9gdT7GyxeOVq8B4daWUkJP2oJm406F4vCLHL416h0ErLntLnLoBpgFjmtAT5TO_BJ-uFMR4VkQc0ZoaAzAkG1Zm1F95kjaC_JwXk-na9wg19_2HilydvRQcLPiogxdfxjvjmED4YYa1bqVdVVF-TDDIf3ucXpJCaLXeXo"/>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Requested from Sarah J.</p>
+</div>
+</div>
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0 border border-primary/10" data-alt="A chemistry textbook on a wooden desk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKdyciSXdkO3uwPiIPTGr_infeSktB9T5TWtuYOZWR3nH6bIy-ad4audRcQ9Q3Yaq5MiuVswSOQp9IY0xa60xiPMmlyfdu4S4u8jFQ62Std6H6Ou9CYH77mk-2cnwoYKvacjVq7C28xzyigts946xJEY8sZHTEo31RrAesHw5Dx1YlO-1EGsYQcBCy8oFGlxPyIG_G4GNGm-tqJLkx1gG1j7AyOinhEwMYagahionRa7obnKwimC5n0uQj9VNvvw5flpB-vX20bj0");'></div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Message Sarah</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col gap-4 rounded-lg bg-surface dark:bg-slate-800 p-4 shadow-sm border border-primary/5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<p class="text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">Confirmed</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-base font-bold leading-tight">Navy School Blazer - L</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="size-6 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Profile picture of Marcus T." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEBsMg6MjEEhvgAUIeho2LOtG_JEuwOhlqdiTiZBY72K8KghtpxyPnZ8OWDyhRWG3htAJgH_DNVHzq6728yQQYfCiBP5TyZG4aw7U85nbysGP3McBLmLL7-7OXDOp8BaElS6Kq0yMFpyvbzKGmz8JV0txFEzhcewSOuruXaW91nww_7AvXXk4TYJn63luku8w2Astfpmw_yKyri4apDCti-2OoYAnxEGB2lRT8kt4ybVChAdKBNtTK_xDX6cV-Xn6fi66WRehEQHE"/>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Swap with Marcus T.</p>
+</div>
+</div>
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0 border border-primary/10" data-alt="A navy blue school uniform blazer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDY8w1Xd8ahqNLlDbQjgLAaY2Qh4F8oS1fAIGoA_G5Bj0xeo-N02Y8MsHnF5hDX_h3dYruI2wSGzN18XtXoP_JbMTqQSuW3V4-LgCVOebtQUqNsXRRBb0i5m8P48CxX2SDPxPXZ5paRSSXCOa4mH1zhGU8JW-KuF0D0bAzuHdpb1AWSQeu7SUFhswCQEHI_DHEAfH74jfVDrQzBhD-IAUL1V4WaUU83CLexppy9_MzQ-gHdlVenp3aRLJCZn7ac5d4wKQqC6zqegFc");'></div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+<span>Confirm Pickup</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-primary/10 text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Completed History Section -->
+<h3 class="text-slate-500 dark:text-slate-400 text-xs font-bold leading-tight tracking-[0.1em] py-6 uppercase">Completed History</h3>
+<div class="flex flex-col gap-3">
+<!-- Compact Completed Card -->
+<div class="flex items-center gap-3 rounded-lg bg-surface/60 dark:bg-slate-800/60 p-3 border border-primary/5">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 grayscale opacity-70" data-alt="Stack of educational books" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfS8Vecmftvd0hK4_bhZDmB5bgaQmRh6IZVZbvqpkHOqf1wmbZyeMGzhr5s1z_2E2wYhI8tuwMWsouGV9Nz2Uax2KeOUz1OW-bVXwElp2N5IlJCuNrWjp0p1Pwfuv1Js1c82kL_qPSDh5NeDoyEi3k2rIMDN09zD6YdJfmSQH1dTYvjv0xTx0MeW1ZuEVAiwKbzFqMX3ii0vOvmHqe-Sz8u6hcbqtagxuUTHHcrM3cpMso0DjL_lNWlbQBpr9i6qAfWSsbYSxsB7E");'></div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold truncate">Calculus Vol. 2</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Exchanged with Emily R. • 2 days ago</p>
+</div>
+<div class="text-emerald-600">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="flex items-center gap-3 rounded-lg bg-surface/60 dark:bg-slate-800/60 p-3 border border-primary/5">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 grayscale opacity-70" data-alt="White school shirt neatly folded" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB63Ml6O5__Q_BxXeKQGvzdVecc3W6E9SZnaIaM68_9CmPpqo3bWmxSbMHbncPEzD47efasTQUkLnAQY1d8j6d7Jt8BTMA3_BKVKtTdMZpgJmabmHlRz5sY5X9RcovlTfZ0wKIkvB9Q10NTnXBZU-2m3mCYMV0eFgA8if_USd3Ftw0hQw8DL6Pj3JokAcoDRxL8fjEU1ZMgpnKkxnhFf8hy44jjFU-EAIU7P-17t_YkbHE7qNWfUCid_vti06NaWla9OeIHBtTvnnA");'></div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold truncate">Cotton Polo Shirt (Pack of 3)</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Exchanged with Liam W. • 1 week ago</p>
+</div>
+<div class="text-emerald-600">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="absolute bottom-0 w-full border-t border-primary/10 bg-white/80 backdrop-blur-md dark:bg-background-dark/80 px-6 pb-6 pt-3 flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">explore</span>
+<p class="text-[10px] font-bold tracking-wider uppercase">Discover</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-icon">swap_horizontal_circle</span>
+<p class="text-[10px] font-bold tracking-wider uppercase">Exchanges</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<p class="text-[10px] font-bold tracking-wider uppercase">Chat</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-bold tracking-wider uppercase">Profile</p>
+</a>
+</nav>
+</div>
+</body></html>

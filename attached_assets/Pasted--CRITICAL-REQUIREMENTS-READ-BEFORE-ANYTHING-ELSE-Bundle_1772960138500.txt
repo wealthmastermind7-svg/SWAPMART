@@ -1,0 +1,255 @@
+⚠️ CRITICAL REQUIREMENTS — READ BEFORE ANYTHING ELSE ⚠️
+
+Bundle ID: com.atlas.uniformsandbooksswapmarketplacev2d0
+You MUST use this EXACT bundle ID in:
+- app.json → expo.ios.bundleIdentifier: "com.atlas.uniformsandbooksswapmarketplacev2d0"
+- app.json → expo.android.package: "com.atlas.uniformsandbooksswapmarketplacev2d0"
+- eas.json (if present)
+Do NOT use "app.replit.*" format. Do NOT generate a new bundle ID. This is non-negotiable.
+
+App Name: Uniforms and Books swap marketplace
+
+---
+
+Build a complete production iOS/Android app called "Uniforms and Books swap marketplace".
+
+## Concept
+
+Category: productivity | Bundle ID: com.atlas.uniformsandbooksswapmarketplacev2d0
+
+## Tech Stack
+- React Native + Expo SDK 54 (TypeScript) — frontend
+- Express.js REST API — backend
+- PostgreSQL via Replit built-in DB (DATABASE_URL env var, use Drizzle ORM)
+- JWT authentication (email + password, bcrypt, access + refresh tokens)
+- RevenueCat SDK for subscriptions (hard paywall: 7-day free trial, then $4.99/month or $29.99/year)
+- Push notifications via Expo Notifications
+- AsyncStorage for offline caching
+
+## Visual Design (Google Stitch mockups)
+Background: #F5F5F0 | Accent: #4A7C7A | Surface: #EFECE5
+Brand feel: organic | Hero: FEATURED_CARD — Horizontal cascading stack of 3-5 featured item cards. Each card is slightly offset on the Z-axis and X-axis from the one below, creating a sense of depth and dynamic flow. Card titles (e.g., "Rare Edition," "School Uniform Size M") in 24px bold PALETTE_TXT, with a subtle golden shimmer on the top-most card's title. Background color PALETTE_SURF for the cards, with item photo as background fill.
+Cards: bg #EFECE5, borderRadius 12px, borderWidth 1px, borderColor rgba(74, 124, 122, 0.1), shadow 0px 4px 10px rgba(0,0,0,0.05), padding 16px
+Bottom tab navigation: Discover | Exchange | Vault
+
+## Screen Designs (HTML/CSS reference — extract exact hex colors and layout from these)
+### Screen 1 — Smart Swaps Onboarding
+```html
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Swaps Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4b7c7b",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#161c1b",
+                        "accent-neutral": "#EFECE5",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .organic-gradient {
+            background: linear-gradient(135deg, #F5F5F0 0%, #E0E0D8 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark flex justify-center items-center min-h-screen p-0 m-0">
+<!-- Main Phone Container -->
+<div class="relative flex h-[844px] w-[390px] flex-col organic-gradient dark:bg-background-dark group/design-root overflow-hidden shadow-2xl rounded-[3rem] border-[8px] border-slate-900/5">
+<!-- Status Bar Space (iOS Feel) -->
+<div class="h-12 w-full"></div>
+<!-- Content Wrapper -->
+<div class="flex-1 flex flex-col justify-between">
+<!-- Hero Illustration Area -->
+<div class="@container px-6 pt-8">
+<div class="relative w-full aspect-square flex items-center justify-center overflow-hidden rounded-xl bg-white/40 backdrop-blur-sm border border-white/20">
+<!-- Placeholder for stylized flat illustratio
+```
+
+### Screen 2 — Save More Waste Less Onboarding
+```html
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Save More, Waste Less Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ece8",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102221",
+                        "brand-teal": "#4A7C7A",
+                        "brand-cream": "#EFECE5",
+                        "brand-soft": "#F5F5F0"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark antialiased">
+<div class="relative flex min-h-screen w-full flex-col bg-brand-soft dark:bg-background-dark overflow-x-hidden">
+<!-- Full-bleed Hero Area -->
+<div class="flex-grow flex flex-col justify-center">
+<div class="@container w-full">
+<div class="px-0 @[480px]:px-4">
+<div class="relative w-full aspect-[4/5] bg-center bg-no-repeat bg-cover flex flex-col justify-center items-center overflow-hidden bg-brand-cream dark:bg-slate-800/50 @[480px]:rounded-xl" data-alt="Illustration of recycled books and uniforms with icons showing savings" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAm6xlxN1pl-3-SiK4XZ-3UeOpLFkkcd1en4xZqCSQ9F-vOsWTakrMDkpNueJ4UxTjLeyJJGVnYfvJSxdqx7iTd8hKQwwRixonfWH3RJVlrgqEbpFaQLlLCwAxmG1IEY7JtkynKsQpzJksdjm5GAjgkG1j0gU4uij0qMWBPkmgaGOy
+```
+
+### Screen 3 — Wishlist Selection Onboarding
+```html
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist Selection Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4a7d7b",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#161c1b",
+                        "neutral-soft": "#EFECE5",
+                        "accent-muted": "#6f7b7b"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col items-center">
+<div class="relative flex h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl">
+<!-- Top Space / Status Bar Placeholder -->
+<div class="h-12 w-full"></div>
+<!-- Hero Illustration Section -->
+<div class="@container px-6 py-4">
+<div class="w-full flex flex-col items-center justify-center aspect-square max-h-64 rounded-xl bg-primary/5 overflow-hidden">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Stylized Notebook Illustration using HTML/Tailwind -->
+<div class="absolute inset-0 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-primary/10 rotate-3"></div>
+<div class="absolute inset-0 bg-white dark:bg-slate-800 rounded-
+```
+
+## PostgreSQL Data Models (Drizzle ORM)
+```sql
+users (id, email, password_hash, timezone, created_at)
+projects (id, user_id, name, color, archived boolean, created_at)
+tasks (id, project_id, user_id, title, description, priority, status, due_at, completed_at)
+time_logs (id, task_id, user_id, duration_sec, started_at, ended_at)
+tags (id, user_id, name, color)
+task_tags (task_id, tag_id)
+```
+
+## Product Requirements
+# Product Requirements Document (PRD) for "Uniforms and Books Swap Marketplace"
+
+## 1. Problem Statement
+Students and parents face high costs for uniforms and books, with limited options for resale. There is a demand for a platform to easily swap used uniforms and books, reducing costs and environmental impact.
+
+## 2. User Stories
+- **As a user**, I want to browse a catalog of uniforms and books available in my area, so that I can find affordable options.
+- **As a user**, I want to list my used uniforms and books for sale, to save time and effort compared to traditional resale methods.
+- **As a user**, I want to communicate with sellers to negotiate prices or ask questions, to ensure a smooth transaction.
+- **As a user**, I want a simple checkout process to purchase items, for a seamless shopping experience.
+- **As a user**, I want to receive notifications about new listings or responses to my inquiries, to stay updated without constantly checking the app.
+
+## 3. Core Screens
+- **Home/Listing Feed**: Key UI elements include a scrollable grid of item listings, search bar, filter options (price, category, location), and a floating action button for adding new listings.
+- **Item Details**: Displays item image, description, price, seller information, and a chat button for direct messaging.
+- **Checkout/Payment Process**: A secure form for entering payment details, order summary, and confirmation screen post-transaction.
+- **User Profile/Settings**: Allows users to view their listings, transactions, and personal information, with options to edit settings.
+
+## 4. Monetization Strategy
+We will implement a hard paywall model with a trial period of 7 days. The price point for monthly subscription will be $4.99, offering benefits such as priority listings, fee-free transactions, 
+
+## Required Features
+1. Auth: register, login, JWT refresh, logout (store tokens in SecureStore)
+2. Full CRUD for core domain entities via REST API with Drizzle + PostgreSQL
+3. Subscription paywall: gate premium features behind RevenueCat entitlement check
+4. Trial management: show paywall after 7-day trial expires
+5. Real-time UI: optimistic updates, loading skeletons, error states
+6. Offline mode: cache last API response in AsyncStorage, show stale banner
+7. Push notifications: request permission on onboarding, send via Expo Push API
+8. App Store compliance: privacy manifest, NSPhotoLibraryUsageDescription, etc.
+
+## Architecture Rules
+- Multi-file project structure: separate screens/, components/, hooks/, api/, db/ folders
+- Backend: Express routes in server/routes.ts, Drizzle schema in shared/schema.ts
+- Frontend: wouter for routing, TanStack Query for data fetching, Zod for validation
+- All API endpoints require JWT auth middleware except /auth/register and /auth/login
+- Use environment variables for all secrets (DATABASE_URL, JWT_SECRET, REVENUECAT_API_KEY)
+- TypeScript strict mode throughout
+- Bundle ID: MUST be "com.atlas.uniformsandbooksswapmarketplacev2d0" in app.json and eas.json — exact match required, no changes allowed
